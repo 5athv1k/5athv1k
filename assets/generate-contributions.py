@@ -108,10 +108,44 @@ def draw_snake(grid):
     return "".join(svg)
 
 
+
+def draw_activity(grid):
+    """Show how many days had public activity in each of the last 26 weeks."""
+    width, height = 1200, 315
+    svg = [svg_open(width, height), defs_common(), card(width, height)]
+    svg.append(label(600, 43, "CONTRIBUTION ACTIVITY", 17, "#e9d5ff", ls="4"))
+    svg.append(label(600, 67, "ACTIVE DAYS PER WEEK · LAST 26 WEEKS", 11, "#aab8d5", ls="2"))
+    first_week = max(week for week, *_ in grid) - 25
+    counts = [0] * 26
+    month_labels = {}
+    for week, _, day, level in grid:
+        index = week - first_week
+        if index >= 0:
+            counts[index] += int(level > 0)
+            if day.day == 1:
+                month_labels[index] = day.strftime("%b")
+    x0, y0, dx, dy = 87, 247, 41, 21
+    for count in (0, 2, 4, 6):
+        y = y0 - count * dy
+        svg.append(f'<path d="M {x0} {y} H {x0 + 25 * dx}" stroke="#38496c" stroke-dasharray="4 5"/>')
+        svg.append(label(x0 - 13, y + 4, str(count), 12, "#aab8d5", anchor="end"))
+    points = [(x0 + index * dx, y0 - count * dy) for index, count in enumerate(counts)]
+    line = " ".join(f"{x},{y}" for x, y in points)
+    svg.append(f'<polygon points="{x0},{y0} {line} {points[-1][0]},{y0}" fill="#22d3ee" opacity=".12"/>')
+    svg.append(f'<polyline points="{line}" fill="none" stroke="#22d3ee" stroke-width="2.5"/>')
+    for (x, y), count in zip(points, counts):
+        svg.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#f472b6"><title>{count} active days</title></circle>')
+    for index, month in month_labels.items():
+        svg.append(label(x0 + index * dx, y0 + 27, month, 12, "#aab8d5"))
+    svg.append("</svg>")
+    return "".join(svg)
+
+
 if __name__ == "__main__":
     calendar = list(calendar_grid(fetch_calendar(sys.argv[1])))
     for filename, artwork in (
         ("contributions-3d.svg", draw_graph(calendar)),
+        ("contribution-activity.svg", draw_activity(calendar)),
         ("contribution-snake.svg", draw_snake(calendar)),
     ):
         (OUT / filename).write_text(artwork + "\n", encoding="utf-8")

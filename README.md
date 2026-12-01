@@ -134,7 +134,7 @@ flowchart LR
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=5athv1k&amp;theme=tokyonight&amp;hide_border=true&amp;ring=8B5CF6&amp;fire=F85D7F&amp;currStreakLabel=8B5CF6" alt="5athv1k's GitHub contribution streak">
-  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=5athv1k&amp;theme=tokyo-night&amp;hide_border=true&amp;area=true&amp;custom_title=Contribution%20Activity&amp;color=8B5CF6&amp;line=22D3EE&amp;point=F472B6" alt="5athv1k's recent GitHub activity">
+  <img width="98%" src="./assets/contribution-activity.svg" alt="5athv1k's active GitHub days per week over the last 26 weeks">
 </p>
 
 ---
