@@ -192,7 +192,6 @@ Across my academic and hackathon projects, I have worked on multimodal document 
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=5athv1k&amp;label=Profile%20Views&amp;color=8B5CF6&amp;style=flat" alt="Profile views">
-  <img src="https://img.shields.io/badge/Profile%20View%20Goal-399-22D3EE?style=flat" alt="Profile view goal 399">
 </p>
 
 <!-- Isometric artwork and stats card adapted from https://github.com/Het161/Het161 under the MIT license in assets/LICENSE-HET161. -->
