@@ -185,12 +185,12 @@ def hero(mobile=False):
     # headline block (left)
     o.append(f'<text x="72" y="140" font-family="{MONO}" font-size="50" font-weight="800" fill="url(#shine)" letter-spacing="5">SATHVIK B R</text>')
     o.append(f'<rect x="74" y="158" width="118" height="3" rx="1.5" fill="#8b5cf6"><animate attributeName="width" values="0;340;340" keyTimes="0;.35;1" dur="4s" repeatCount="indefinite"/></rect>')
-    o.append(label(72, 192, "BCA STUDENT  ·  DATA SCIENCE  ·  ML", 14, "#9fb0d0", anchor="start", ls="2.4"))
-    o.append(label(72, 226, "Python · SQL · Excel · Power BI · XGBoost", 12.5, "#7c8db5", anchor="start", font=MONO, weight="500"))
-    for i, (t, c) in enumerate([("ANALYTICS", "#8b5cf6"), ("FORECASTING", "#22d3ee"), ("MODELING", "#f472b6")]):
-        bx = 72 + i * 132
-        o.append(f'<g><rect x="{bx}" y="254" width="118" height="30" rx="15" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-opacity=".55"/>'
-                 f'{label(bx + 59, 273, t, 11, shade(c, 1.55), font=MONO, weight="700")}'
+    o.append(label(72, 192, "FINAL-YEAR BCA  ·  DATA SCIENCE  ·  ML &amp; AI", 14, "#9fb0d0", anchor="start", ls="2.2"))
+    o.append(label(72, 226, "Python · SQL · FastAPI · Next.js · Gemini · Scikit-learn", 12.5, "#7c8db5", anchor="start", font=MONO, weight="500"))
+    for i, (t, c) in enumerate([("DATA SCIENCE", "#8b5cf6"), ("APPLIED AI", "#22d3ee"), ("ML SYSTEMS", "#f472b6")]):
+        bx = 72 + i * 136
+        o.append(f'<g><rect x="{bx}" y="254" width="124" height="30" rx="15" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-opacity=".55"/>'
+                 f'{label(bx + 62, 273, t, 11, shade(c, 1.55), font=MONO, weight="700")}'
                  f'<animate attributeName="opacity" values=".55;1;.55" dur="{3.4 + i*0.6}s" begin="{i*0.5}s" repeatCount="indefinite"/></g>')
     o.append('</svg>')
     return "".join(o)
@@ -231,9 +231,9 @@ def orbit():
     o.append(label(600, 44, "THE STACK — IN ORBIT", 16, "#e9d5ff", ls="4"))
 
     rings = [
-        (300, 92, -14, "#8b5cf6", 22.0, [("Python", 0), ("SQL", .25), ("Excel", .5), ("Power BI", .75)]),
-        (400, 122, 10, "#22d3ee", 28.0, [("Pandas", .1), ("NumPy", .35), ("Scikit-learn", .6), ("XGBoost", .85)]),
-        (505, 152, -6, "#f472b6", 34.0, [("Matplotlib", .05), ("Jupyter", .3), ("Git", .55), ("VS Code", .8)]),
+        (300, 92, -14, "#8b5cf6", 22.0, [("Python", 0), ("SQL", .25), ("TypeScript", .5), ("FastAPI", .75)]),
+        (400, 122, 10, "#22d3ee", 28.0, [("Pandas", .1), ("Scikit-learn", .35), ("XGBoost", .6), ("SHAP", .85)]),
+        (505, 152, -6, "#f472b6", 34.0, [("Gemini", .05), ("Next.js", .3), ("Docker", .55), ("Cloud Run", .8)]),
     ]
 
     for rx, ry, rot, col, dur, nodes in rings:
@@ -263,7 +263,7 @@ def orbit():
     o.append(f'<g filter="url(#soft)">{float_anim(7, 5.0, 0)}<g opacity=".95">{core}</g></g>')
     o.append(f'<circle cx="{cx}" cy="{cy+2}" r="76" fill="none" stroke="#c084fc" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 10">'
              f'<animateTransform attributeName="transform" type="rotate" from="{0} {cx} {cy+2}" to="{360} {cx} {cy+2}" dur="18s" repeatCount="indefinite"/></circle>')
-    o.append(label(600, 430, "analytics · visualization · statistics · machine learning", 11.5, "#7c8db5", font=MONO))
+    o.append(label(600, 430, "data science · machine learning · applied ai · full-stack engineering", 11.5, "#7c8db5", font=MONO))
     o.append('</svg>')
     return "".join(o)
 
